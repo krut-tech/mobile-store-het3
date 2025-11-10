@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource1">
+      <DataSourceReference>/* local DataTable provided at runtime */</DataSourceReference>
+      <rd:DataSourceID>f7f0f3b5-0000-0000-0000-000000000000</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet1">
+      <Fields>
+        <Field Name="ProductName"><DataField>ProductName</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Quantity"><DataField>Quantity</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="Price"><DataField>Price</DataField><rd:TypeName>System.Double</rd:TypeName></Field>
+        <Field Name="Total"><DataField>Total</DataField><rd:TypeName>System.Double</rd:TypeName></Field>
+        <Field Name="Date"><DataField>Date</DataField><rd:TypeName>System.DateTime</rd:TypeName></Field>
+        <Field Name="CustomerName"><DataField>CustomerName</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="InvoiceID"><DataField>InvoiceID</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource1</DataSourceName>
+        <CommandText>/* filled by application */</CommandText>
+      </Query>
+    </DataSet>
+  </DataSets>
+  <Body>
+    <ReportItems>
+      <!-- Logo placeholder -->
+      <Image Name="LogoPlaceholder">
+        <Source>External</Source>
+        <Value>LogoPlaceholder</Value>
+        <Top>0.2in</Top>
+        <Left>0.2in</Left>
+        <Height>0.6in</Height>
+        <Width>0.6in</Width>
+        <MIMEType>image/png</MIMEType>
+      </Image>
+
+      <!-- Shop name -->
+      <Textbox Name="ShopName">
+        <Top>0.2in</Top>
+        <Left>1.0in</Left>
+        <Height>0.5in</Height>
+        <Width>6.5in</Width>
+        <Value>Mobile Store Management System</Value>
+        <Style>
+          <FontSize>16pt</FontSize>
+          <FontWeight>Bold</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <Color>DarkBlue</Color>
+        </Style>
+      </Textbox>
+
+      <!-- Invoice info -->
+      <Textbox Name="InvoiceNo">
+        <Top>0.9in</Top>
+        <Left>5.0in</Left>
+        <Height>0.18in</Height>
+        <Width>2.0in</Width>
+        <Value>="Invoice No: " &amp; Fields!InvoiceID.Value</Value>
+        <Style><FontSize>9pt</FontSize></Style>
+      </Textbox>
+      <Textbox Name="Date">
+        <Top>1.08in</Top>
+        <Left>0.2in</Left>
+        <Height>0.18in</Height>
+        <Width>3.0in</Width>
+        <Value>="Date: " &amp; Format(Fields!Date.Value, "dd-MM-yyyy")</Value>
+        <Style><FontSize>9pt</FontSize></Style>
+      </Textbox>
+      <Textbox Name="Customer">
+        <Top>1.08in</Top>
+        <Left>3.6in</Left>
+        <Height>0.18in</Height>
+        <Width>3.4in</Width>
+        <Value>="Customer: " &amp; Fields!CustomerName.Value</Value>
+        <Style><FontSize>9pt</FontSize></Style>
+      </Textbox>
+
+      <!-- Table -->
+      <Tablix Name="InvoiceTable">
+        <Top>1.5in</Top>
+        <Left>0.3in</Left>
+        <Width>7.4in</Width>
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn><Width>3.4in</Width></TablixColumn>
+            <TablixColumn><Width>1.0in</Width></TablixColumn>
+            <TablixColumn><Width>1.5in</Width></TablixColumn>
+            <TablixColumn><Width>1.5in</Width></TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.28in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="HdrProduct"><Value>Product</Value><Style><FontWeight>Bold</FontWeight><BackgroundColor>#EAF3FF</BackgroundColor><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrQty"><Value>Qty</Value><Style><FontWeight>Bold</FontWeight><BackgroundColor>#EAF3FF</BackgroundColor><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrPrice"><Value>Price (₹)</Value><Style><FontWeight>Bold</FontWeight><BackgroundColor>#EAF3FF</BackgroundColor><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrTotal"><Value>Total (₹)</Value><Style><FontWeight>Bold</FontWeight><BackgroundColor>#EAF3FF</BackgroundColor><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.26in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="DtlProduct"><Value>=Fields!ProductName.Value</Value></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlQty"><Value>=Fields!Quantity.Value</Value><Style><TextAlign>Center</TextAlign></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlPrice"><Value>=FormatCurrency(Fields!Price.Value)</Value><Style><TextAlign>Right</TextAlign></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlTotal"><Value>=FormatCurrency(Fields!Total.Value)</Value><Style><TextAlign>Right</TextAlign></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.32in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="LblGrand"><Value>Grand Total:</Value><Style><FontWeight>Bold</FontWeight><TextAlign>Right</TextAlign></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="Blank1"><Value></Value></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="Blank2"><Value></Value></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="SumGrand"><Value>=FormatCurrency(Sum(Fields!Total.Value))</Value><Style><FontWeight>Bold</FontWeight><TextAlign>Right</TextAlign></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <DataSetName>DataSet1</DataSetName>
+      </Tablix>
+
+      <Textbox Name="FooterNote">
+        <Top>4.0in</Top>
+        <Left>0.2in</Left>
+        <Height>0.2in</Height>
+        <Width>7.6in</Width>
+        <Value>Thank you for shopping with us! Visit again.</Value>
+        <Style><FontSize>9pt</FontSize><Color>Gray</Color><TextAlign>Center</TextAlign></Style>
+      </Textbox>
+
+    </ReportItems>
+    <Height>4.5in</Height>
+  </Body>
+  <Width>8in</Width>
+  <Page>
+    <PageHeight>11in</PageHeight>
+    <PageWidth>8.5in</PageWidth>
+    <LeftMargin>0.4in</LeftMargin>
+    <RightMargin>0.4in</RightMargin>
+    <TopMargin>0.4in</TopMargin>
+    <BottomMargin>0.4in</BottomMargin>
+  </Page>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>invoice_modern_final</rd:ReportID>
+</Report>
