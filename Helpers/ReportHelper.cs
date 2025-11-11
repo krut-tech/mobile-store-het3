@@ -11,6 +11,7 @@ namespace mobile_store.Helpers
     {
         public static void LoadInvoiceReport(int invoiceId, string connectionString = null)
         {
+            // ✅ Use your default SQL Server connection if not provided
             if (connectionString == null)
                 connectionString = @"Data Source=LAPTOP-QBUK3ICL\SQLEXPRESS;Initial Catalog=DBMobile;Integrated Security=True;";
 
@@ -33,29 +34,37 @@ WHERE m.mainID = @InvoiceID
 
             try
             {
-                using (var con = new Microsoft.Data.SqlClient.SqlConnection(connectionString))
-                using (var cmd = new Microsoft.Data.SqlClient.SqlCommand(query, con))
-                using (var da = new Microsoft.Data.SqlClient.SqlDataAdapter(cmd))
+                // ✅ Explicitly reference Microsoft.Data.SqlClient
+                using (Microsoft.Data.SqlClient.SqlConnection con = new Microsoft.Data.SqlClient.SqlConnection(connectionString))
+                using (Microsoft.Data.SqlClient.SqlCommand cmd = new Microsoft.Data.SqlClient.SqlCommand(query, con))
+                using (Microsoft.Data.SqlClient.SqlDataAdapter da = new Microsoft.Data.SqlClient.SqlDataAdapter(cmd))
                 {
                     cmd.Parameters.AddWithValue("@InvoiceID", invoiceId);
                     da.Fill(dt);
                 }
 
+                // ✅ Build report path
                 string reportPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Reports", "InvoiceModern.rdlc");
 
+                // ✅ Use AspNetCore.Reporting for RDLC rendering
                 LocalReport report = new LocalReport(reportPath);
                 report.AddDataSource("DataSet1", dt);
 
+                // ✅ Generate the report as a PDF
                 var result = report.Execute(RenderType.Pdf, 1, null, string.Empty);
 
+                // ✅ Create output folder if needed
                 string outDir = Path.Combine("C:\\", "Invoices");
                 if (!Directory.Exists(outDir))
                     Directory.CreateDirectory(outDir);
 
+                // ✅ Save the PDF
                 string outFile = Path.Combine(outDir, $"Invoice_{invoiceId}.pdf");
                 File.WriteAllBytes(outFile, result.MainStream);
 
-                MessageBox.Show($"Invoice exported successfully!\nSaved to: {outFile}", "Invoice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // ✅ Optional: show success message
+                MessageBox.Show($"Invoice exported successfully!\nSaved to: {outFile}",
+                    "Invoice", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
